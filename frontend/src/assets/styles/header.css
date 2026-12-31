@@ -1,63 +1,427 @@
+/* Coastal Cliffs Top Header & Redesigned Account Widget */
+
 .user-content .top {
-    display: flex;
-    width: calc(100% - 280px);
-    padding: 15px;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 2px solid var(--hover);
-    color: var(--text);
-    position: fixed;
-    top: 0;
-    left: 280px;
-    background-color: var(--third);
-    z-index: 1;
+  display: flex;
+  width: calc(100% - 268px);
+  height: 74px;
+  padding: 0 32px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text);
+  position: fixed;
+  top: 0;
+  left: 268px;
+  background-color: rgba(250, 249, 245, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 25;
 }
+
+.dark .user-content .top {
+  background-color: rgba(27, 33, 24, 0.88);
+}
+
 .user-content .top .title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--text);
 }
-.profile{
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: left;
-    height: max-content;
-    padding: 0px 15px;
+
+.user-content .top .title h1 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
-.profile i {
-    font-size: 35px;
-    color: var(--second);
+
+.profile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
 }
-.profile div {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    align-items: left;
-    justify-content: center;
-    
+
+/* Theme Square Button */
+.cc-theme-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(21, 22, 21, 0.04);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease;
 }
-.profile div p {
-    font-size: 15px;
-    color: var(--second);
+
+.cc-theme-btn:hover {
+  transform: translateY(-1px);
+  background-color: var(--hover);
+  border-color: var(--text-muted);
 }
-.profile div p:last-of-type {
-    color: gray;
-    font-size: 12px;
+
+/* Account Trigger Card */
+.cc-account-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 8px 5px 6px;
+  border-radius: 15px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(21, 22, 21, 0.04);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
 }
+
+.cc-account-trigger:hover,
+.cc-account-trigger.is-open {
+  border-color: rgba(250, 127, 98, 0.55);
+  box-shadow: 0 8px 22px rgba(21, 22, 21, 0.07);
+  transform: translateY(-1px);
+}
+
+/* Avatar Squircle & Monogram */
+.cc-avatar-box {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.cc-avatar-box.cc-avatar-lg {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.cc-avatar-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(21, 22, 21, 0.08);
+}
+
+.cc-avatar-monogram {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(254, 138, 112, 0.35), transparent 52%),
+    linear-gradient(155deg, #343F2D 0%, #22291D 100%);
+  border: 1px solid #46533D;
+  color: #FAF9F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cc-avatar-monogram em {
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #FAF9F5;
+  transform: translateX(-0.5px);
+}
+
+.cc-avatar-lg .cc-avatar-monogram em {
+  font-size: 25px;
+}
+
+.cc-avatar-status {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #FE8A70;
+  border: 2px solid var(--bg-elevated);
+}
+
+/* Text Stack inside Pill */
+.cc-account-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cc-account-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cc-account-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  line-height: 1.2;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-account-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background-color: var(--hover);
+  color: var(--text-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cc-account-email {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  line-height: 1.2;
+  max-width: 185px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chevron Badge */
+.cc-account-chevron {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background-color: var(--hover);
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 2px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.cc-account-trigger.is-open .cc-account-chevron {
+  transform: rotate(180deg);
+  background-color: #2C3426;
+  color: #FAF9F5;
+}
+
+.dark .cc-account-trigger.is-open .cc-account-chevron {
+  background-color: #FE8A70;
+  color: #151615;
+}
+
+/* Floating Account Popover Menu */
+.cc-account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 288px;
+  border-radius: 20px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 22px 50px rgba(21, 22, 21, 0.14);
+  overflow: hidden;
+  z-index: 60;
+  animation: ccMenuReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ccMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cc-dropdown-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 230, 221, 0.65) 0%,
+    rgba(239, 242, 233, 0.55) 100%
+  );
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dark .cc-dropdown-hero {
+  background: linear-gradient(
+    135deg,
+    rgba(44, 52, 38, 0.85) 0%,
+    rgba(36, 44, 32, 0.85) 100%
+  );
+}
+
+.cc-dropdown-id {
+  min-width: 0;
+  flex: 1;
+}
+
+.cc-dropdown-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-dropdown-email {
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+}
+
+.cc-dropdown-badge {
+  display: inline-flex;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background-color: #2C3426;
+  color: #FAF9F5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.dark .cc-dropdown-badge {
+  background-color: #FE8A70;
+  color: #151615;
+}
+
+.cc-dropdown-links {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cc-dropdown-item:hover {
+  background-color: var(--hover);
+  border: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.cc-dropdown-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cc-dropdown-item-left svg {
+  color: var(--text-soft);
+}
+
+.cc-dropdown-arrow {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.cc-dropdown-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--hover);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.cc-dropdown-footer {
+  padding: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cc-dropdown-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--cc-negative);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  justify-content: flex-start;
+  transition: background-color 0.15s ease;
+}
+
+.cc-dropdown-logout:hover {
+  background-color: var(--cc-negative-bg);
+  border: none;
+  box-shadow: none;
+  transform: none;
+}
+
 @media all and (max-width: 768px) {
-    .user-content .top .profile{
-       display: none;
-    }
-    .user-content .top .title h1 {
-       margin-left: 40px;
-       font-size: 20px;
-    }
-    .user-content .top  {
-        left: 0;
-        width: 100%;
-        justify-content: left;
-        background-color: aqua;
-    }
+  .user-content .top {
+    left: 0;
+    width: 100%;
+    height: 66px;
+    padding: 0 14px 0 62px;
+  }
+
+  .cc-account-text {
+    display: none;
+  }
+
+  .cc-account-trigger {
+    padding: 4px 6px 4px 4px;
+    gap: 6px;
+  }
+
+  .user-content .top .title h1 {
+    font-size: 19px;
+  }
 }

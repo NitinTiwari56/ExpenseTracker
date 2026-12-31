@@ -48,6 +48,10 @@ public class User {
 
     private String profileImgUrl;
 
+    private Date createdAt;
+
+    private Date deactivatedAt;
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(  name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"),
@@ -63,6 +67,7 @@ public class User {
         this.verificationCodeExpiryTime = verificationCodeExpiryTime;
         this.enabled = enabled;
         this.roles = roles;
+        this.createdAt = new Date();
     }
 
 }

@@ -30,4 +30,11 @@ public interface UserRepository extends JpaRepository<User, Long> {
             "WHERE ur.role_id = :roleId AND (u.username LIKE %:keyword% OR u.email LIKE %:keyword%)", nativeQuery = true)
     Page<User> findAll(Pageable pageable, @Param("roleId") int roleId, @Param("keyword") String keyword);
 
+    @Query(
+            value = "SELECT * FROM users u WHERE u.username LIKE %:keyword% OR u.email LIKE %:keyword%",
+            countQuery = "SELECT COUNT(*) FROM users u WHERE u.username LIKE %:keyword% OR u.email LIKE %:keyword%",
+            nativeQuery = true
+    )
+    Page<User> findAllUsers(Pageable pageable, @Param("keyword") String keyword);
+
 }

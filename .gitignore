@@ -1,0 +1,9 @@
+# Root Git Ignore
+**/application-local.properties
+*.zip
+uploads/
+backend/uploads/
+frontend/node_modules/
+frontend/build/
+backend/target/
+*.env.local

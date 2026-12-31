@@ -1,36 +1,63 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-
+import {
+    PieChart,
+    Pie,
+    Cell,
+    ResponsiveContainer,
+    Tooltip,
+    Legend,
+} from "recharts";
 
 function CategoryExpenseChart({ categorySummary }) {
-    const COLORS = ["#ff6e6e", "#ffb26e", "#e6cd10", "#00a33c", "#6ea1ff", "#a36eff", "#ff6eff", "#6ee0ff", "#676d6e"];
+    const COLORS = [
+        "#FA7F62",
+        "#2C3426",
+        "#E5714D",
+        "#4E7453",
+        "#D89A56",
+        "#8C9A84",
+        "#FE8A70",
+        "#5D6857",
+        "#B7B9B2",
+    ];
 
     return (
-        <div className='chart'>
-            <ResponsiveContainer>
-                <PieChart width={50} height={100}>
+        <div className="chart">
+            <div className="chart-top">
+                <h2>Spending by Category</h2>
+            </div>
+            <ResponsiveContainer width="100%" height={290}>
+                <PieChart>
                     <Pie
                         data={categorySummary}
-                        cx={280}
-                        cy={135}
-                        innerRadius={80}
-                        outerRadius={110}
-                        fill="#8884d8"
-                        paddingAngle={0}
+                        cx="50%"
+                        cy="48%"
+                        innerRadius={70}
+                        outerRadius={102}
+                        paddingAngle={2}
                         dataKey="amount"
+                        nameKey="name"
                         label
                     >
                         {categorySummary.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                            <Cell
+                                key={`cell-${index}`}
+                                fill={COLORS[index % COLORS.length]}
+                            />
                         ))}
                     </Pie>
-                    <Legend dataKey='category' />
-                    <Tooltip />
+                    <Legend />
+                    <Tooltip
+                        contentStyle={{
+                            borderRadius: "12px",
+                            border: "1px solid #E6E3DA",
+                            backgroundColor: "#FAF9F5",
+                            color: "#151615",
+                        }}
+                    />
                 </PieChart>
             </ResponsiveContainer>
         </div>
-
-
-    )
+    );
 }
 
 export default CategoryExpenseChart;

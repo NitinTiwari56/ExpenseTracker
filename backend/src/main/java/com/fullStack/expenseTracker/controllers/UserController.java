@@ -17,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 
-@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/mywallet/user")
 public class UserController {
@@ -51,6 +50,13 @@ public class UserController {
         return userService.enableOrDisableUser(userId);
     }
 
+    @PutMapping("/promote")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ResponseEntity<ApiResponseDto<?>> promoteUserToAdmin(@RequestParam("userId") long userId)
+            throws UserNotFoundException, RoleNotFoundException, UserServiceLogicException {
+        return userService.promoteUserToAdmin(userId);
+    }
+
     @PostMapping("/settings/changePassword")
     @PreAuthorize("hasRole('ROLE_USER') or hasRole('ROLE_ADMIN')")
     public ResponseEntity<ApiResponseDto<?>> changePassword(@RequestBody @Valid ResetPasswordRequestDto resetPasswordRequestDto)
@@ -60,7 +66,7 @@ public class UserController {
 
     @PostMapping("/settings/profileImg")
     @PreAuthorize("hasRole('ROLE_USER') or hasRole('ROLE_ADMIN')")
-    public ResponseEntity<ApiResponseDto<?>> uploadProfileImg(@RequestParam("email") String email, @RequestParam("file") @Valid MultipartFile file)
+    public ResponseEntity<ApiResponseDto<?>> uploadProfileImg(@RequestParam("email") String email, @RequestParam("file") MultipartFile file)
             throws UserNotFoundException, UserServiceLogicException {
         return userService.uploadProfileImg(email, file);
     }

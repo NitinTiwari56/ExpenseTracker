@@ -1,50 +1,94 @@
+/* Coastal Cliffs Transaction List */
+
 .t-box {
-    margin-bottom: 15px;
+  margin-bottom: 22px;
 }
+
 .t-box .date {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+  padding-left: 4px;
 }
+
 .t-list {
-    border-radius: 10px;
-    margin: 10px 0;
-    background-color: var(--hover);
+  border-radius: 18px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
 }
+
 .t-list .t-row {
-    padding: 10px;
-    display: flex;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: background-color 0.16s ease;
 }
-.t-list .t-row:first-of-type {
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-}
-.t-list .t-row:last-of-type {
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-}
+
 .t-list .t-row:not(:last-of-type) {
-    border-bottom: 2px solid var(--main);
+  border-bottom: 1px solid var(--border-subtle);
 }
+
 .t-list .t-row:hover {
-    background-color: var(--main);
+  background-color: var(--hover);
 }
+
 .t-row-left {
-    flex: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
+
 .t-row-left p:first-of-type {
-    color: var(--text);font-size: 14px;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
 }
-.t-row-left p:last-of-type{
-    color: grey;
-    font-size: 13px;
+
+.t-row-left p:last-of-type {
+  color: var(--text-soft);
+  font-size: 13px;
 }
+
 .t-row-right {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
-.t-row-right p {
-    font-size: 17px;
-    color: var(--text);
+
+.t-amount-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-amount-pill.is-expense {
+  background-color: var(--cc-negative-bg);
+  color: var(--cc-negative);
+}
+
+.t-amount-pill.is-income {
+  background-color: var(--cc-positive-bg);
+  color: var(--cc-positive);
+}
+
+.dark .t-amount-pill.is-expense {
+  background-color: rgba(229, 113, 77, 0.18);
+  color: #FE8A70;
+}
+
+.dark .t-amount-pill.is-income {
+  background-color: rgba(93, 156, 104, 0.18);
+  color: #9ED6A6;
 }

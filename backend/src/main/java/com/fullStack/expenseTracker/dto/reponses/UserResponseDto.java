@@ -3,6 +3,8 @@ package com.fullStack.expenseTracker.dto.reponses;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+import java.util.Date;
+
 @AllArgsConstructor
 @Data
 public class UserResponseDto {
@@ -21,5 +23,10 @@ public class UserResponseDto {
 
     private Integer noOfTransactions;
 
+    private String role;
+
+    private Date createdAt;
+
+    private Date deactivatedAt;
 
 }

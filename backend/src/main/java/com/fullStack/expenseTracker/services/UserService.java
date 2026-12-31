@@ -22,6 +22,8 @@ public interface UserService {
 
     ResponseEntity<ApiResponseDto<?>> enableOrDisableUser(long userId) throws UserNotFoundException, UserServiceLogicException;
 
+    ResponseEntity<ApiResponseDto<?>> promoteUserToAdmin(long userId) throws UserNotFoundException, RoleNotFoundException, UserServiceLogicException;
+
     ResponseEntity<ApiResponseDto<?>> uploadProfileImg(String email, MultipartFile file) throws UserServiceLogicException, UserNotFoundException;
 
     ResponseEntity<ApiResponseDto<?>> getProfileImg(String email) throws UserNotFoundException, IOException, UserServiceLogicException;

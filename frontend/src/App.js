@@ -1,6 +1,7 @@
 import './index.css';
 import './assets/styles/header.css'
 import './assets/styles/register.css'
+import './assets/styles/dashboard.css'
 import { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import './assets/styles/user.css'
@@ -51,13 +52,11 @@ function App() {
             <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
                 <RoutesWrapper isDarkMode={isDarkMode}>
                     <Routes>
-                        <Route element={<ProtectedRoute isAllowed={!AuthService.getCurrentUser()} />}>
-                            <Route path="/auth/userRegistrationVerfication/:email" element={<UserRegistrationVerfication />} />
-                            <Route path="/auth/success-registration" element={<RegistrationSuccess />} />
-                            <Route path='/auth/forgetpassword/verifyEmail' element={<ForgotPasswordEmailVerfication />} />
-                            <Route path='/auth/forgotPassword/verifyAccount/:email' element={<ForgotPasswordCodeVerification />} />
-                            <Route path='/auth/forgotPassword/resetPassword/:email' element={<ForgotPasswordChangePassword />} />
-                        </Route>
+                       <Route path="/auth/userRegistrationVerfication/:email" element={<UserRegistrationVerfication />} />
+<Route path="/auth/success-registration" element={<RegistrationSuccess />} />
+<Route path='/auth/forgetpassword/verifyEmail' element={<ForgotPasswordEmailVerfication />} />
+<Route path='/auth/forgotPassword/verifyAccount/:email' element={<ForgotPasswordCodeVerification />} />
+<Route path='/auth/forgotPassword/resetPassword/:email' element={<ForgotPasswordChangePassword />} />
 
                         <Route element={<ProtectedRoute isAllowed={AuthService.getCurrentUser() && AuthService.getCurrentUser().roles.includes("ROLE_USER")} />}>
                             <Route path="/user/dashboard" element={<Dashboard />} />

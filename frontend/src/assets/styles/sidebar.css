@@ -1,76 +1,140 @@
+/* Coastal Cliffs Sidebar */
+
 .user-panel .side-bar {
-    min-width: 280px;
-    max-width: 100%;
-    transition: 0.5s;
-    border-right: 2px solid var(--hover);
-    position: fixed;
-    top: 0; left: 0;
-    z-index: 2;
-    background-color: var(--third);
-    min-height: 100vh;
+  width: 268px;
+  min-width: 268px;
+  transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  border-right: 1px solid var(--border-subtle);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  background-color: var(--bg-sidebar);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
 }
-.user-panel .user-content {
-    width: 100%;
+
+.sidebar-brand-row {
+  padding: 6px 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 16px;
 }
+
 .user-panel .side-bar ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 10px 15px;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  overflow-y: auto;
 }
+
 .user-panel .side-bar ul li {
-    width: 100%;
-    margin-bottom: 5px;
-    padding: 20px;
-    border-bottom: 2px solid var(--hover);cursor: pointer;
-    border-radius: 3px;   
-    color: var(--second); 
+  width: 100%;
+  padding: 12px 14px;
+  cursor: pointer;
+  border-radius: 12px;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
+
 .user-panel .side-bar ul li:hover {
-    background-color: var(--hover);
+  background-color: var(--hover);
+  color: var(--text);
 }
+
 .user-panel .side-bar ul li.active {
-    background-color: var(--second);
-    color: var(--third);
+  background-color: #2C3426;
+  color: #FAF9F5;
+  box-shadow: 0 8px 20px rgba(44, 52, 38, 0.16);
 }
+
+.dark .user-panel .side-bar ul li.active {
+  background-color: #FE8A70;
+  color: #151615;
+  box-shadow: 0 8px 20px rgba(254, 138, 112, 0.22);
+}
+
 .user-panel .side-bar ul li i {
-    margin-right: 10px;
-    color: var(--second);
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+  color: inherit;
+  opacity: 0.85;
 }
+
 .user-panel .side-bar ul li.active i {
-    color: var(--third);
+  color: #FE8A70;
+  opacity: 1;
 }
-.user-panel .side-bar ul li.active:hover {
-    filter:brightness(95%);
+
+.dark .user-panel .side-bar ul li.active i {
+  color: #151615;
 }
+
+.sidebar-logout-wrap {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
 .nav-link {
-    text-decoration: none;width: 100%;
+  text-decoration: none;
+  width: 100%;
+  display: block;
 }
+
 .mobile {
-    display: none;
+  display: none;
 }
-
-
 
 @media all and (max-width: 768px) {
-    .user-panel .side-bar {
-        position: fixed;
-        width: 100%;
-        height: 100vh;
-        left: -100%;
-        background-color: var(--third);
-    }
-    .user-panel .side-bar.open {
-        left: 0;
-    }
-    .mobile {
-        display: inline;
-    }
-    .menu {
-        position: absolute;
-        left: calc(100% + 20px);
-        top: 18px;
-    }
-    .user-panel .side-bar.open .menu {
-        display: none;
-    }
+  .user-panel .side-bar {
+    position: fixed;
+    width: 280px;
+    max-width: 85vw;
+    height: 100dvh;
+    left: -290px;
+    background-color: var(--bg-sidebar);
+    box-shadow: 16px 0 40px rgba(21, 22, 21, 0.18);
+  }
+
+  .user-panel .side-bar.open {
+    left: 0;
+  }
+
+  .mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--hover);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menu {
+    position: fixed;
+    left: 16px;
+    top: 15px;
+    z-index: 35;
+  }
+
+  .user-panel .side-bar.open .menu {
+    display: none;
+  }
 }

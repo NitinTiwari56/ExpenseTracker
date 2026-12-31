@@ -42,6 +42,19 @@ const disableOrEnableUser = (userId) => {
     )
 }
 
+const promoteUserToAdmin = (userId) => {
+    return axios.put(
+        API_BASE_URL + "/user/promote",
+        null,
+        {
+            headers: AuthService.authHeader(),
+            params: {
+                userId: userId
+            }
+        }
+    )
+}
+
 const getAllcategories = () => {
     return axios.get(
         API_BASE_URL + '/category/getAll', 
@@ -96,6 +109,7 @@ const AdminService = {
     getAllTransactions,
     getAllUsers,
     disableOrEnableUser,
+    promoteUserToAdmin,
     getAllcategories,
     addNewcategory,
     updatecategory,

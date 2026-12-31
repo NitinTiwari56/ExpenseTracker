@@ -1,101 +1,115 @@
-import React, { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import {useForm} from 'react-hook-form';
-import AuthService from '../../../services/auth.service';
+import React, { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import AuthService from "../../../services/auth.service";
+import AuthSplitLayout from "../../../components/utils/AuthSplitLayout";
 
 const UserRegistrationVerfication = () => {
     const navigate = useNavigate();
-    
-    const { email } = useParams(); 
-
-    const {register, handleSubmit, formState} = useForm();
+    const { email } = useParams();
+    const { register, handleSubmit, formState } = useForm();
 
     const [response_error, setResponseError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [isSending, setIsSending] = useState(false);
 
     const onSubmit = async (data) => {
-        setIsLoading(true)        
-        const response = await AuthService.verifyRegistrationVerificationCode(data.code).then(
+        setIsLoading(true);
+        await AuthService.verifyRegistrationVerificationCode(data.code).then(
             (response) => {
-                console.log(response.data);
                 if (response.data.status === "SUCCESS") {
-                    console.log(response.data);
-                    navigate('/auth/success-registration')
+                    navigate("/auth/success-registration");
                     setResponseError("");
-                }else {
-                    setResponseError("Verification failed: Cannot resend email!")
+                } else {
+                    setResponseError("Verification failed: Invalid code!");
                 }
-                
             },
             (error) => {
                 if (error.response) {
-                    const resMessage = error.response.data.response;
-                    setResponseError(resMessage);
-                    console.log(error);
-                }else {
-                    console.log(error);
-                    setResponseError("Verification failed: Cannot resend email!")
+                    setResponseError(error.response.data.response);
+                } else {
+                    setResponseError("Verification failed: Try again later!");
                 }
             }
-          );
+        );
         setIsLoading(false);
-    }
+    };
 
-    const resendCode = async() =>{
-        setIsSending(true)         
-        const response = await AuthService.resendRegistrationVerificationCode(email).then(
-            (response) => {
-                console.log(response.data.message);
+    const resendCode = async () => {
+        setIsSending(true);
+        await AuthService.resendRegistrationVerificationCode(email).then(
+            () => {
                 setResponseError("");
             },
-            (error) => {
-                setResponseError("cannot send email again!");
+            () => {
+                setResponseError("Cannot send verification email right now!");
             }
-          );
-          setIsSending(false)  
-    }
+        );
+        setIsSending(false);
+    };
 
-  return (
-    <div className='container'>
-            <form className="auth-form"  onSubmit={handleSubmit(onSubmit)}>
-                <h2>Verify your email</h2><br/>
-                {
-                    isSending ? 
-                        <div className='msg'>Sending email to {email}...</div> 
-                        : (response_error==="") 
-                        ? <div className='msg'>The verification code has been sent to <span style={{fontWeight:600,  color:'green'}}>{email}</span>.</div>
-                        : <></>
-                }
-                {
-                    (response_error!=="") && <p>{response_error}</p>
-                }
-                
-                <div className='input-box'>
-                    <input 
-                    placeholder='Enter verification code'
-                        type='text'
-                        {...register('code', {
+    return (
+        <AuthSplitLayout
+            badge="Email verification"
+            titleMain="Confirm your"
+            titleItalic="email address"
+            subtitle="Enter the verification code sent to your inbox to activate your MyWallet account."
+        >
+            <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
+                {isSending ? (
+                    <div className="msg">Sending verification code to {email}...</div>
+                ) : response_error === "" ? (
+                    <div className="msg">
+                        Code sent to{" "}
+                        <strong style={{ color: "#355E3B" }}>{email}</strong>
+                    </div>
+                ) : null}
+
+                {response_error !== "" && <p>{response_error}</p>}
+
+                <div className="input-box">
+                    <label>Verification code</label>
+                    <input
+                        placeholder="Enter 6-digit code"
+                        type="text"
+                        {...register("code", {
                             required: "Code is required!",
                         })}
                     />
-                    {formState.errors.code && <small>{formState.errors.code.message}</small>}
+                    {formState.errors.code && (
+                        <small>{formState.errors.code.message}</small>
+                    )}
                 </div>
 
-                <div className='msg' style={{fontWeight: 600, fontStyle: 'italic'}}>Please not that the verification code will be expired with in 15 minutes!</div>
-                <br/>
+                <div className="msg">
+                    Note: Your verification code expires within 15 minutes.
+                </div>
 
-                <div className='input-box'>
-                    <input type='submit' value={isLoading ? "Verifying" : 'Verify'}
-                     className={isLoading ? "button button-fill loading" : "button button-fill"}
+                <div className="input-box">
+                    <input
+                        type="submit"
+                        value={isLoading ? "Verifying..." : "Verify email"}
+                        className={
+                            isLoading
+                                ? "button button-fill loading"
+                                : "button button-fill"
+                        }
                     />
                 </div>
 
-                <br/>
-                <div className='msg'>Having problems? <span style={{cursor: 'pointer'}} onClick={resendCode} className='inline-link'>{isLoading ? "Sending code" : 'Resend code'}</span></div>
+                <div className="msg">
+                    Didn&rsquo;t receive it?{" "}
+                    <span
+                        style={{ cursor: "pointer" }}
+                        onClick={resendCode}
+                        className="inline-link"
+                    >
+                        {isSending ? "Sending..." : "Resend code"}
+                    </span>
+                </div>
             </form>
-    </div>
-  );
+        </AuthSplitLayout>
+    );
 };
 
 export default UserRegistrationVerfication;

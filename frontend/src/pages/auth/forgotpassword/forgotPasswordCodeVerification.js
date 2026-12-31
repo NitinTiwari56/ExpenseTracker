@@ -1,115 +1,123 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import {useForm} from 'react-hook-form';
-import AuthService from '../../../services/auth.service';
+import React, { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import AuthService from "../../../services/auth.service";
+import AuthSplitLayout from "../../../components/utils/AuthSplitLayout";
 
 function ForgotPasswordCodeVerification() {
-
     const navigate = useNavigate();
-
-    const { email } = useParams(); 
-
-    const {register, handleSubmit, formState} = useForm();
+    const { email } = useParams();
+    const { register, handleSubmit, formState } = useForm();
 
     const [response_error, setResponseError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [isSending, setIsSending] = useState(false);
 
     const onSubmit = async (data) => {
-        setIsLoading(true)        
-        const response = await AuthService.forgotPasswordverifyCode(data.code).then(
+        setIsLoading(true);
+        await AuthService.forgotPasswordverifyCode(data.code).then(
             (response) => {
-                console.log(response.data.message);
-                if (response.data.status === 'SUCCESS') {
-                    setResponseError("")
+                if (response.data.status === "SUCCESS") {
+                    setResponseError("");
                     navigate(`/auth/forgotPassword/resetPassword/${email}`);
                 } else {
-                    setResponseError('Verification failed: Something went wrong!');
+                    setResponseError("Verification failed: Something went wrong!");
                 }
             },
             (error) => {
                 if (error.response) {
-                    const resMessage = error.response.data.response;
-                    setResponseError(resMessage);
-                    console.log(resMessage);
-                }else {
-                    console.log(error.message);
-                    setResponseError("Verification failed: Something went wrong!")
+                    setResponseError(error.response.data.response);
+                } else {
+                    setResponseError("Verification failed: Something went wrong!");
                 }
             }
-          );
+        );
         setIsLoading(false);
-    }
+    };
 
-    const resendCode = async() =>{
-        setResponseError("")
-        setIsSending(true)        
-        const response = await AuthService.resendResetPasswordVerificationCode(email).then(
+    const resendCode = async () => {
+        setResponseError("");
+        setIsSending(true);
+        await AuthService.resendResetPasswordVerificationCode(email).then(
             (response) => {
-                console.log(response.data);
                 if (response.data.status === "SUCCESS") {
-                    console.log(response.data);
                     setResponseError("");
-                }else {
-                    setResponseError("Verification failed: Cannot resend email!")
+                } else {
+                    setResponseError("Verification failed: Cannot resend email!");
                 }
-                
             },
             (error) => {
                 if (error.response) {
-                    const resMessage = error.response.data.response;
-                    setResponseError(resMessage);
-                    console.log(error);
-                }else {
-                    console.log(error);
-                    setResponseError("Verification failed: Cannot resend email!")
+                    setResponseError(error.response.data.response);
+                } else {
+                    setResponseError("Verification failed: Cannot resend email!");
                 }
             }
-          );
+        );
         setIsSending(false);
-    }
+    };
 
     return (
-        <div className='container'>
-                <form className="auth-form"  onSubmit={handleSubmit(onSubmit)}>
-                <h2>Verify your email</h2><br/>
-                
-                {
-                    isSending ? 
-                        <div className='msg'>Sending email to {email}...</div> 
-                        : (response_error==="") 
-                        ? <div className='msg'>The verification code has been sent to <span style={{fontWeight:600,  color:'green'}}>{email}</span>.</div>
-                        : <></>
-                }
+        <AuthSplitLayout
+            badge="Verify code"
+            titleMain="Check your"
+            titleItalic="inbox"
+            subtitle="Enter the security code we sent to confirm your password reset request."
+        >
+            <form className="auth-form" onSubmit={handleSubmit(onSubmit)}>
+                {isSending ? (
+                    <div className="msg">Sending code to {email}...</div>
+                ) : response_error === "" ? (
+                    <div className="msg">
+                        Verification code sent to{" "}
+                        <strong style={{ color: "#355E3B" }}>{email}</strong>
+                    </div>
+                ) : null}
 
-                {
-                    (response_error!=="") && <p>{response_error}</p>
-                }
-                
-                <div className='input-box'>
-                    <input 
-                    placeholder='Enter verification code'
-                        type='text'
-                        {...register('code', {
+                {response_error !== "" && <p>{response_error}</p>}
+
+                <div className="input-box">
+                    <label>Verification code</label>
+                    <input
+                        placeholder="Enter verification code"
+                        type="text"
+                        {...register("code", {
                             required: "Code is required!",
                         })}
                     />
-                    {formState.errors.code && <small>{formState.errors.code.message}</small>}
+                    {formState.errors.code && (
+                        <small>{formState.errors.code.message}</small>
+                    )}
                 </div>
 
-                <div className='msg' style={{fontWeight: 600, fontStyle: 'italic'}}>Please not that the verification code will be expired with in 15 minutes!</div>
-                <br/>
+                <div className="msg">
+                    Code expires within 15 minutes for your security.
+                </div>
 
-                <div className='input-box'>
-                    <input type='submit' value={isLoading ? "Verifying" : 'Verify'}
-                     className={isLoading ? "button button-fill loading" : "button button-fill"}
+                <div className="input-box">
+                    <input
+                        type="submit"
+                        value={isLoading ? "Verifying..." : "Verify code"}
+                        className={
+                            isLoading
+                                ? "button button-fill loading"
+                                : "button button-fill"
+                        }
                     />
                 </div>
 
-                <br/>
-                <div className='msg'>Having problems? <span style={{cursor: 'pointer'}} onClick={resendCode} className='inline-link'>{isLoading ? "Sending code" : 'Resend code'}</span></div>
+                <div className="msg">
+                    Having trouble?{" "}
+                    <span
+                        style={{ cursor: "pointer" }}
+                        onClick={resendCode}
+                        className="inline-link"
+                    >
+                        {isSending ? "Sending code..." : "Resend code"}
+                    </span>
+                </div>
             </form>
-        </div>
+        </AuthSplitLayout>
     );
 }
 

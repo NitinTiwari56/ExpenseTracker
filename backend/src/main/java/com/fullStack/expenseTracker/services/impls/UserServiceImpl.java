@@ -9,7 +9,9 @@ import com.fullStack.expenseTracker.enums.ApiResponseStatus;
 import com.fullStack.expenseTracker.dto.reponses.UserResponseDto;
 import com.fullStack.expenseTracker.exceptions.*;
 import com.fullStack.expenseTracker.factories.RoleFactory;
+import com.fullStack.expenseTracker.enums.ERole;
 import com.fullStack.expenseTracker.enums.ETransactionType;
+import com.fullStack.expenseTracker.models.Role;
 import com.fullStack.expenseTracker.models.User;
 import com.fullStack.expenseTracker.repository.TransactionRepository;
 import com.fullStack.expenseTracker.repository.TransactionTypeRepository;
@@ -61,9 +63,9 @@ public class UserServiceImpl implements UserService {
     public ResponseEntity<ApiResponseDto<?>> getAllUsers(int pageNumber, int pageSize, String searchKey)
             throws RoleNotFoundException, UserServiceLogicException {
 
-        Pageable pageable =  PageRequest.of(pageNumber, pageSize);
+        Pageable pageable = PageRequest.of(pageNumber, pageSize);
 
-        Page<User> users = userRepository.findAll(pageable, roleFactory.getInstance("user").getId(), searchKey);
+        Page<User> users = userRepository.findAllUsers(pageable, searchKey);
 
         try {
             List<UserResponseDto> userResponseDtoList = new ArrayList<>();
@@ -94,7 +96,9 @@ public class UserServiceImpl implements UserService {
 
         try {
 
-            user.setEnabled(!user.isEnabled());
+            boolean nextEnabled = !user.isEnabled();
+            user.setEnabled(nextEnabled);
+            user.setDeactivatedAt(nextEnabled ? null : new Date());
             userRepository.save(user);
 
             return ResponseEntity.status(HttpStatus.OK).body(
@@ -109,14 +113,48 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public ResponseEntity<ApiResponseDto<?>> promoteUserToAdmin(long userId)
+            throws UserNotFoundException, RoleNotFoundException, UserServiceLogicException {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id " + userId)
+        );
+
+        Role adminRole = roleFactory.getInstance("admin");
+
+        try {
+            Set<Role> updatedRoles = new HashSet<>();
+            updatedRoles.add(adminRole);
+            user.setRoles(updatedRoles);
+            userRepository.save(user);
+
+            return ResponseEntity.status(HttpStatus.OK).body(
+                    new ApiResponseDto<>(
+                            ApiResponseStatus.SUCCESS,
+                            HttpStatus.OK,
+                            "User promoted to Admin successfully!"
+                    )
+            );
+        } catch (Exception e) {
+            log.error("Failed to promote user to admin: {}", e.getMessage());
+            throw new UserServiceLogicException("Failed to promote user: Try again later!");
+        }
+    }
+
+    @Override
     public ResponseEntity<ApiResponseDto<?>> uploadProfileImg(String email, MultipartFile file)
             throws UserServiceLogicException, UserNotFoundException {
         if (existsByEmail(email)) {
             try {
                 User user = findByEmail(email);
-                String extention = Objects.requireNonNull(file.getOriginalFilename()).substring(file.getOriginalFilename().lastIndexOf("."));
+                String originalName = Optional.ofNullable(file.getOriginalFilename()).orElse("avatar.png");
+                int dotIdx = originalName.lastIndexOf(".");
+                String extention = (dotIdx >= 0) ? originalName.substring(dotIdx) : ".png";
                 String newFileName = user.getUsername().concat(extention);
-                Path targetLocation = Paths.get(userProfileUploadDir).resolve(newFileName);
+
+                Path uploadDir = Paths.get(userProfileUploadDir);
+                Files.createDirectories(uploadDir);
+
+                Path targetLocation = uploadDir.resolve(newFileName);
                 Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
                 user.setProfileImgUrl(String.valueOf(targetLocation));
                 userRepository.save(user);
@@ -142,6 +180,13 @@ public class UserServiceImpl implements UserService {
 
                 if (user.getProfileImgUrl() != null) {
                     Path profileImgPath = Paths.get(user.getProfileImgUrl());
+                    if (!Files.exists(profileImgPath)) {
+                        return ResponseEntity.status(HttpStatus.OK).body(new ApiResponseDto<>(
+                                ApiResponseStatus.SUCCESS,
+                                HttpStatus.OK,
+                                null
+                        ));
+                    }
 
                     byte[] imageBytes = Files.readAllBytes(profileImgPath);
                     String base64Image = Base64.getEncoder().encodeToString(imageBytes);
@@ -174,22 +219,18 @@ public class UserServiceImpl implements UserService {
             try{
                 User user = findByEmail(email);
 
-                File file = new File(user.getProfileImgUrl());
-                if (file.exists()) {
-                    if (file.delete()) {
-                        user.setProfileImgUrl(null);
-                        User savedUser = userRepository.save(user);
-                        return ResponseEntity.status(HttpStatus.OK).body(new ApiResponseDto<>(
-                                ApiResponseStatus.SUCCESS,
-                                HttpStatus.OK,
-                                "Profile image removed successfully!"
-                        ));
-                    }else {
-                        throw new UserServiceLogicException("Failed to remove profile image: Try again later!");
-                    }
+                if (user.getProfileImgUrl() != null) {
+                    Files.deleteIfExists(Paths.get(user.getProfileImgUrl()));
                 }
+                user.setProfileImgUrl(null);
+                userRepository.save(user);
+                return ResponseEntity.status(HttpStatus.OK).body(new ApiResponseDto<>(
+                        ApiResponseStatus.SUCCESS,
+                        HttpStatus.OK,
+                        "Profile image removed successfully!"
+                ));
             } catch (Exception e) {
-                log.error("Failed to get profile img: {}", e.getMessage());
+                log.error("Failed to delete profile img: {}", e.getMessage());
                 throw new UserServiceLogicException("Failed to remove profile image: Try again later!");
             }
         }
@@ -214,6 +255,9 @@ public class UserServiceImpl implements UserService {
     }
 
     private UserResponseDto userToUserResponseDto(User user) {
+        boolean isAdmin = user.getRoles() != null && user.getRoles().stream()
+                .anyMatch(r -> r.getName() == ERole.ROLE_ADMIN);
+
         return new UserResponseDto(
                 user.getId(),
                 user.getUsername(),
@@ -232,7 +276,10 @@ public class UserServiceImpl implements UserService {
                         LocalDate.now().getYear()
                 ),
                 transactionRepository.findTotalNoOfTransactionsByUser(user.getId(), LocalDate.now().getMonthValue(),
-                        LocalDate.now().getYear())
+                        LocalDate.now().getYear()),
+                isAdmin ? "ADMIN" : "USER",
+                user.getCreatedAt(),
+                user.getDeactivatedAt()
         );
     }
 

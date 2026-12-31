@@ -1,96 +1,280 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Agbalumo&family=Poppins:wght@300;400;500;600;700&display=swap'); */
-@import url('https://fonts.googleapis.com/css2?family=Spinnaker&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Spinnaker&family=Tillana:wght@400;500;600;700;800&display=swap');
-*{
+/* Coastal Cliffs Design System — MyWallet */
+
+:root {
+  --cc-peach: #F8E6DD;
+  --cc-warm-white: #FAF9F5;
+  --cc-ink: #151615;
+  --cc-soft-ink: #696C64;
+  --cc-muted: #C3C4C1;
+  --cc-coral-card: #FE8A70;
+  --cc-coral-cta: #FA7F62;
+  --cc-coral-hover: #F37153;
+  --cc-negative: #E5714D;
+  --cc-negative-bg: #FCECE6;
+  --cc-dark-card: #2C3426;
+  --cc-dark-hover: #384231;
+  --cc-chip: #EFF2E9;
+  --cc-positive: #355E3B;
+  --cc-positive-bg: #E7EFE3;
+  --cc-border: #E6E3DA;
+
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   text-decoration: none;
   list-style-type: none;
   outline: none;
-  font-family: "Spinnaker", sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  font-stretch: 95%;
+  font-variation-settings: "wdth" 95;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--cc-warm-white);
+  color: var(--cc-ink);
+}
+
+input,
+button,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-stretch: 95%;
+  font-variation-settings: "wdth" 95;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variation-settings: normal;
 }
 
 .light {
-  --second: #4389df;
-  --third: #f7fbff;
-  --hover: #dbebff;
-  --main: #a4cdff;
+  --bg-ground: #F8E6DD;
+  --bg-surface: #FAF9F5;
+  --bg-elevated: #FFFFFF;
+  --bg-sidebar: #F5F2EB;
+  --second: #FA7F62;
+  --second-ink: #2C3426;
+  --third: #FAF9F5;
+  --text: #151615;
+  --text-soft: #696C64;
+  --text-muted: #989B93;
+  --hover: #EFF2E9;
+  --main: #E5E3DA;
+  --border-subtle: #E6E3DA;
+  --card-shadow: 0 10px 30px rgba(21, 22, 21, 0.05);
+  color: var(--text);
+  background-color: var(--third);
+  min-height: 100dvh;
 }
 
 .dark {
-  --second: #67a2eb;
-  --third: #031c3b;
-  --text: rgb(234, 234, 234);
-  --hover: #21314e;
-  --main: #3b4763;
-}
-::selection {
-  background-color: var(--second);
-  color: var(--third);
-}
-h1 {
-  color: var(--second);
-}
-h1.logo {
-  font-family: "Tillana", system-ui;
-  cursor: pointer;
-}
-h1.logo:hover {
-  text-decoration: none;
-}
-.logo span {
-  display: inline-block;
-  background-image: url('./assets/images/logo.png');
-  height: 40px;
-  width: 40px;
-  background-position: right;
-  background-size: cover;
-  margin-right: 8px;
+  --bg-ground: #151912;
+  --bg-surface: #1B2118;
+  --bg-elevated: #242C20;
+  --bg-sidebar: #161B13;
+  --second: #FE8A70;
+  --second-ink: #FAF9F5;
+  --third: #1B2118;
+  --text: #FAF9F5;
+  --text-soft: #B5B9AE;
+  --text-muted: #7C8176;
+  --hover: #2C3426;
+  --main: #36402F;
+  --border-subtle: #2F3829;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  background-color: var(--third);
+  min-height: 100dvh;
 }
 
-button, .button {
-  text-align: center;
-  padding: 15px 25px;
-  width: 180px;
-  border-radius: 30px;
-  font-size: 15px;
-  border: none;
-  background-color: var(--second);
-  border: 2px solid var(--second);
-  color: var(--third);  
+::selection {
+  background-color: var(--cc-coral-cta);
+  color: #FFFFFF;
 }
-button:hover, .button:hover {
-  border: 2px solid var(--text);  
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+/* Editorial Brand Wordmark */
+.logo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
   text-decoration: none;
 }
-button:active, .button:active {
-  scale: 0.99;
+
+.logo-brand:hover {
+  opacity: 0.88;
 }
+
+.logo-mark-svg {
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(44, 52, 38, 0.16));
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-brand:hover .logo-mark-svg {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.logo-word {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.logo-word em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: -0.01em;
+  margin-left: 1px;
+}
+
+/* Base App Buttons (excluding custom hero cc-* buttons) */
+button:not([class*="cc-"]),
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1.5px solid var(--cc-coral-cta);
+  background-color: var(--cc-coral-cta);
+  color: var(--cc-ink);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+button:not([class*="cc-"]):hover,
+.button:hover {
+  background-color: var(--cc-coral-hover);
+  border-color: var(--cc-coral-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(250, 127, 98, 0.26);
+  text-decoration: none;
+}
+
+button:not([class*="cc-"]):active,
+.button:active {
+  transform: translateY(0) scale(0.99);
+}
+
 .button {
   width: 100%;
-  padding: 10px 0;
+  padding: 12px 22px;
 }
-button.loading, .button.loading {
-  opacity: 0.7;
+
+button.loading,
+.button.loading {
+  opacity: 0.65;
   pointer-events: none;
   cursor: not-allowed;
 }
-.button.outline {
-  background-color: transparent;
-  text-decoration: none;
+
+.button.outline,
+button.outline {
+  background-color: var(--hover);
+  border-color: var(--border-subtle);
+  color: var(--text);
+  box-shadow: none;
 }
-main {
+
+.button.outline:hover,
+button.outline:hover {
+  background-color: var(--main);
+  border-color: var(--text-muted);
+  box-shadow: none;
+}
+
+/* Status / Error Fullscreen Main (404 / 401) */
+main.status-screen {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 100dvh;
-  flex-direction: column;
-  gap: 25px;
+  min-height: 100dvh;
+  padding: 32px;
+  background-color: var(--cc-peach);
 }
-main h3 {
-  max-width: 800px;
+
+.status-card {
+  background-color: var(--cc-warm-white);
+  border-radius: 28px;
+  padding: 56px 44px;
+  max-width: 540px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  gap: 18px;
+  box-shadow: 0 24px 60px rgba(21, 22, 21, 0.08);
+  border: 1px solid rgba(21, 22, 21, 0.06);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--cc-chip);
+  color: var(--cc-dark-card);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-card h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--cc-ink);
+}
+
+.status-card h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.status-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cc-soft-ink);
+  max-width: 400px;
 }

@@ -2,17 +2,22 @@ import { useNavigate } from "react-router-dom";
 import Logo from "../../components/utils/Logo";
 
 function NotFoundPage() {
-
-    const navigate = useNavigate()
+    const navigate = useNavigate();
     return (
-        <main>
-            <Logo/>
-            <h1>404 - Not Found!</h1>
-            <h3>Sorry! the page your are looking for was either not found or does not exist. Try refreshing the page or click the button below to go back to the home page.</h3>
-            <button
-                onClick={() => navigate("/")}
-            >Go to home</button>
+        <main className="status-screen">
+            <div className="status-card">
+                <Logo />
+                <span className="status-badge">Error 404</span>
+                <h1>
+                    Lost along the <em>coastline</em>
+                </h1>
+                <p>
+                    The page you&rsquo;re looking for doesn&rsquo;t exist or may have
+                    moved. Head back home to continue managing your wallet.
+                </p>
+                <button onClick={() => navigate("/")}>Return to home</button>
+            </div>
         </main>
-    )
+    );
 }
 export default NotFoundPage;
